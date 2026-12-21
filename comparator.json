@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ElasticMathematics.Exact035.exact_cost",
+    "ElasticMathematics.Exact035.exact_radius",
+    "ElasticMathematics.Exact035.first_collision"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

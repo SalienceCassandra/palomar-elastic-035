@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Sharp support thresholds for bounded prime-power difference readings
+  description: For a vector of N integers of magnitude at most B, observe the difference of
+    entries n and n/p modulo the largest power of p dividing n, for every prime p dividing n.
+    For B ≥ 1 and N ≥ lcm(1,…,4B), the first support budget allowing two different vectors with
+    identical data is floor(N/(2B)). The guaranteed radius is one less. The result also gives
+    the exact mixed weight of a smallest nonzero bounded difference and covers incomplete final
+    periods.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11A25
+  - 94B65
+
+sources:
+- title: Elastic Mathematics · Checkpoint 035 · Bounded ghosts and the exact error threshold
+  authors:
+  - Cassandra Gustafson
+  type: private research note
+  location: Elastic_Mathematics_035_Lean_006, README.md, Statement, 18 December 2026
+  relationship: formalizes
+  note: The later README records the result for every length from the first full period onward.
+    The original checkpoint manuscript predates this strengthening.
+- title: Dold sequences, periodic points, and dynamics
+  authors:
+  - Jakub Byszewski
+  - Grzegorz Graff
+  - Thomas Ward
+  type: article
+  location: Bulletin of the London Mathematical Society 53 (2021), 1263–1298, Proposition 2.7
+    and Lemma 2.8
+  relationship: background
+  note: Classical divisor representation and periodicity of bounded Dold sequences. The finite
+    weighted support threshold is a separate question.
+  id: https://doi.org/10.1112/blms.12531
+
+related_formalizations:
+- id: https://github.com/SalienceCassandra/elastic-mathematics
+  relationship: adapts
+  note: Adapted from the private checkpoint 035 development, especially ElasticMathematics/Exact035.lean.
+    The port groups supporting results into three modules, updates imports and tactics and omits
+    the separate executable minimization result. The earlier project is private. This edition
+    contains the proofs in full.
+- id: https://github.com/SalienceCassandra/palomar-dold
+  relationship: other
+  note: Related work on selecting exact observations of bounded sequences. Here the data are
+    finite difference residues and the target is the support threshold for uniqueness. No result
+    is imported from that project.
+
+status:
+  scope: The input is a finite integer vector, with an absolute bound B and a common upper bound
+    t on the number of nonzero entries of each candidate. All edge readings are given. The length
+    threshold is sufficient. No optimal stabilization length, decoding algorithm, runtime bound
+    or claim about selecting observations is included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ElasticMathematics.Exact035.exact_cost
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticMathematics.Exact035.exact_radius
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticMathematics.Exact035.first_collision
+    file: Solution.lean
+    sorry_count: 0
+
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: ChatGPT and Codex
+    tool_setup: Mathematical development, Lean 4.19.0, Mathlib, computational examples and exposition.
+    prompting_notes: Follow the natural-language questions about reconstruction and establish
+      the limits of the observations.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1, Lake, Mathlib, Python, theorem comparison, source checks and editing.
+    prompting_notes: Prepare the original claims as independently readable Palomar projects
+      and verify the ports.
+  notes: Cassandra Gustafson directed the inquiry through natural language. AI systems developed
+    the mathematical arguments, formal statements, Lean proofs, computational checks and exposition.
+    Earlier records do not identify every model revision.
+
+fidelity:
+  divergences: Adapted from the private checkpoint 035 development, especially ElasticMathematics/Exact035.lean.
+    The port groups supporting results into three modules, updates imports and tactics and omits
+    the separate executable minimization result. No known change to the selected mathematical
+    claims. The input is a finite integer vector, with an absolute bound B and a common upper
+    bound t on the number of nonzero entries of each candidate. All edge readings are given.
+    The length threshold is sufficient. No optimal stabilization length, decoding algorithm,
+    runtime bound or claim about selecting observations is included.
+
+review:
+  status: unchecked
+  notes: No independent human peer review. Development checks included a local build, axiom
+    audit and comparison of exported declarations. These are local checks on the prepared sources.
+
+alignment:
+  namespace: ElasticMathematics.Exact035
+  statements:
+  - source: Elastic Mathematics · Checkpoint 035 · Bounded ghosts and the exact error threshold,
+      Elastic_Mathematics_035_Lean_006, README.md, Statement, 18 December 2026
+    lean: ElasticMathematics.Exact035.exact_cost
+    module: Solution
+    status: proved
+    note: Determines the exact minimum mixed cost of a nonzero difference with zero readings.
+  - source: Elastic Mathematics · Checkpoint 035 · Bounded ghosts and the exact error threshold,
+      Elastic_Mathematics_035_Lean_006, README.md, Statement, 18 December 2026
+    lean: ElasticMathematics.Exact035.exact_radius
+    module: Solution
+    status: proved
+    note: Evaluates the radius defined by the minimum mixed cost.
+  - source: Elastic Mathematics · Checkpoint 035 · Bounded ghosts and the exact error threshold,
+      Elastic_Mathematics_035_Lean_006, README.md, Statement, 18 December 2026
+    lean: ElasticMathematics.Exact035.first_collision
+    module: Solution
+    status: proved
+    note: Proves that an indistinguishable pair exists if and only if the budget reaches the
+      threshold.
+
+acknowledgements: Lean, Lake, Mathlib, Comparator, con-ron, NanoDa and Palomar contributors.
